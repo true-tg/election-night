@@ -1,0 +1,17 @@
+{
+  "name": "election-night-graphics",
+  "version": "0.1.0",
+  "description": "MVP: веб-система ефірної графіки для «Ночі виборів» (Node.js + Socket.io + SVG/GSAP)",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "simulate": "node scripts/simulate.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

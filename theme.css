@@ -1,0 +1,6 @@
+:root{
+  --bg:#0A0E17; --glass:rgba(20,27,41,.85); --text:#fff; --muted:#94A3B8;
+  --red:#E30613; --blue:#0057B8; --line:#334155;
+  --c-A:#0072CE; --c-B:#FF6B00; --c-C:#00A88F; --c-D:#8B5CF6; --c-O:#475569;
+  --ease:cubic-bezier(.16,1,.3,1);
+}

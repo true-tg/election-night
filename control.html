@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>Director Control Room</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+ :root{--ui:#121417;--green:#00C853;--ured:#FF1744;--amber:#FFAB00;--violet:#D500F9}
+ *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--ui);color:#e5e7eb;font:14px Inter,Arial,sans-serif}
+ body{display:grid;grid-template-rows:44px 1fr;grid-template-columns:25% 1fr 1fr;height:100vh}
+ header{grid-column:1/4;display:flex;gap:18px;align-items:center;padding:0 14px;background:#0c0e10;border-bottom:1px solid #222}
+ header .sp{flex:1} .pill{padding:3px 10px;border-radius:3px;background:#1d2126} .on{background:var(--ured);color:#fff}
+ #left{grid-row:2;overflow:auto;border-right:1px solid #222;padding:10px}
+ .mon{padding:8px;display:flex;flex-direction:column;gap:6px}
+ .frame{position:relative;aspect-ratio:16/9;width:100%;border:3px solid;overflow:hidden;background:repeating-conic-gradient(#1b1e22 0 25%,#15171a 0 50%) 0 0/24px 24px}
+ .frame iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+ #pv .frame{border-color:var(--green)} #pg .frame{border-color:var(--ured)}
+ #bottom{grid-column:2/4;padding:10px 14px;border-top:1px solid #222;display:flex;flex-direction:column;gap:10px}
+ #bottomWrap{grid-column:2/4;display:flex;flex-direction:column}
+ #monitors{display:grid;grid-template-columns:1fr 1fr;flex:1}
+ input#prompt{width:100%;padding:12px;background:#0c0e10;color:#fff;border:1px solid #333;font-size:16px}
+ button{background:#23282e;color:#fff;border:1px solid #333;padding:10px 14px;cursor:pointer;font-weight:600}
+ button:hover{filter:brightness(1.25)} .take{background:var(--ured);flex:2;font-size:18px} .out{flex:1}
+ .btns{display:flex;gap:8px} .alert{background:#2a2006;border-left:4px solid var(--amber);padding:8px;margin-bottom:8px}
+ .alert button{padding:3px 8px;margin-right:4px} .frozen{background:var(--violet)!important}
+ .log div{font:12px "Roboto Mono",monospace;color:#9aa;padding:1px 0} h4{margin:12px 0 6px;color:#9aa;font-weight:600}
+ #hold{position:relative;overflow:hidden} #hold i{position:absolute;left:0;bottom:0;height:4px;background:#fff;width:0}
+</style></head><body>
+<header>
+ <b id="clock">--:--:--</b><span class="pill" id="api">API: …</span><span class="pill">ІІ-ЯДРО: <span id="ai">АКТИВНО</span></span>
+ <span class="sp"></span><span class="pill" id="onair">OFF AIR</span>
+ <button id="freeze">🔒 ЗАМОРОЗИТИ ЦИФРИ (L)</button>
+ <button id="hold">🚨 PANIC / CLEAR (утримуйте 0.5 с)<i></i></button>
+</header>
+<div id="left" style="grid-row:2"><h4>ІІ-ПОТІК ТА АЛЕРТИ</h4><div id="alerts"></div><h4>ЛОГ ДАНИХ ЦВК</h4><div class="log" id="log"></div></div>
+<div id="bottomWrap" style="grid-column:2/4;grid-row:2">
+ <div id="monitors">
+  <div class="mon" id="pv"><b style="color:var(--green)">PREVIEW</b><div class="frame"><iframe src="render.html?view=preview"></iframe></div></div>
+  <div class="mon" id="pg"><b style="color:var(--ured)">PROGRAM / ON AIR</b><div class="frame"><iframe src="render.html?view=program"></iframe></div><div id="alertMsg" style="color:var(--amber)"></div></div>
+ </div>
+ <div id="bottom">
+  <input id="prompt" placeholder="› Промпт для ІІ (/ або Ctrl+K), утримуйте V — голос…">
+  <div class="btns">
+   <button data-p="Загальна карта країни">F1 Карта</button><button data-p="Екзит-пол лідерів">F2 Екзит-пол</button>
+   <button data-p="Гонка до 50%">F3 Гонка 50%</button><button data-p="Ігла ймовірності">F4 Ігла</button><button data-p="Нижня третина з лідерами">F5/T Титр</button>
+  </div>
+  <div class="btns"><button class="take" id="take">ПЕРЕКЛЮЧИТИ (TAKE / SPACE)</button><button class="out" id="out">ЗНЯТИ (OUT / Esc)</button><button id="undo">↶ Ctrl+Z</button></div>
+ </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="control.js"></script>
+</body></html>

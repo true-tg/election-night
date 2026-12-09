@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><title>Render</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Inter,Montserrat,Arial,sans-serif;color:var(--text)}
+  #stage{position:absolute;inset:0;padding:5%}
+  .num{font-variant-numeric:tabular-nums;font-family:"Roboto Mono",Inter,monospace;font-weight:600}
+  .glass{background:var(--glass);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12)}
+  .title{font:800 54px Montserrat,Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+  .sub{font-size:28px;color:var(--muted);margin-top:6px}
+  .bars{display:flex;flex-direction:column;gap:18px;margin-top:30px}
+  .row{display:grid;grid-template-columns:260px 1fr 190px;align-items:center;gap:20px;font-size:32px;font-weight:700}
+  .track{position:relative;height:44px;background:rgba(255,255,255,.08)}
+  .fill{height:100%;width:0}
+  .mark50{position:absolute;left:50%;top:-8px;bottom:-8px;width:3px;background:var(--red)}
+  .lt{position:absolute;left:5%;bottom:5%;width:1100px}
+  .lt .tag{background:var(--red);padding:8px 22px;font:800 24px Montserrat,sans-serif;display:inline-block}
+  .lt .main{padding:18px 26px}
+  .ticker{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--red);font-size:28px;font-weight:500;display:flex;align-items:center;padding:0 5%;white-space:nowrap}
+  .plus{position:absolute;color:var(--red);font:800 120px Montserrat;transform:translate(-50%,-50%)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .badge{position:absolute;right:0;top:-14px;background:var(--red);padding:4px 12px;font-size:22px;opacity:0}
+  #stale{position:absolute;right:20px;top:14px;font-size:20px;color:var(--muted);display:none}
+  svg text{font-family:Inter,sans-serif}
+</style>
+</head>
+<body>
+<div id="stage"></div><div id="stale">⚠ OFFLINE · дані з кешу</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="render.js"></script>
+</body></html>
